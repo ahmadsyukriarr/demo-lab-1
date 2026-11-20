@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import 'package:demo_lab_1/block.dart';
 void main(){
   runApp(const Towa());
 }
@@ -68,53 +68,38 @@ class Towa extends StatelessWidget{
                 )
               ),
               const SizedBox(height: 40.0),
-              Padding(
+              const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 20),
                 child: Row(
                   children: [
-                    Container(
-                      padding: EdgeInsets.all(16),
-                      decoration:BoxDecoration(color:Colors.yellow),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Image.asset(
-                            "assets/image/swas.png",
-                            width: 100,
-                          ),
-                          const SizedBox(height: 10),
-                          const Text("W Wordle"),
-                          const SizedBox(height: 10),
-                          const Text("Masterpiece"),
-                        ],
-                      )
+                    Block(
+                      "W Wordle",
+                      "assets/image/swas.png", 
+                      colour: Colors.red, 
+                      number: 19,
                     ),
-                    /*Container(
-                      padding: EdgeInsets.all(16),
-                      decoration:BoxDecoration(color:Colors.yellow),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Image.asset(
-                            "assets/image/swas.png",
-                            width: 60,
-                          ),
-                          const SizedBox(height: 10),
-                          const Text("W Wordle"),
-                          const SizedBox(height: 10),
-                          const Text("Look at this masterpiece"),
-                        ],
-                      )
-                    )*/
-                    ]
-                    
-                )
-              )
-              
+                    Block(
+                      "some dummy text",
+                      "assets/image/hit_chan.jpg",
+                      colour: Colors.green,
+                    ),
+                    Block(
+                      "bla bla bla",
+                      "assets/image/hit_chan.jpg",
+                      colour: Colors.blue,
+                    ),
+                    Block(
+                      "bla bla bla",
+                      "assets/image/hit_chan.jpg",
+                      colour: Colors.purpleAccent,
+                    )
+                  ],
+                ),
+              ),
             ],
           ),
         ),
-      )
+      ),
     );
   }
 }
