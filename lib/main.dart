@@ -1,104 +1,42 @@
 import 'package:flutter/material.dart';
 import 'package:demo_lab_1/block.dart';
-void main(){
+import 'package:demo_lab_1/screen/home.dart';
+
+void main() {
   runApp(const Towa());
 }
 
-// Defining a placeholder function so doSomething exists
-void doSomething() {
-  print("Button pressed!");
-}
-
-class Towa extends StatelessWidget{
+class Towa extends StatefulWidget {
   const Towa({super.key});
 
   @override
-  Widget build(BuildContext context){
+  State<Towa> createState() => _TowaState();
+}
+
+class _TowaState extends State<Towa> {
+  ThemeMode _themeMode = ThemeMode.light;
+
+  void _toggleTheme() {
+    setState(() {
+      if (_themeMode == ThemeMode.light) {
+        _themeMode = ThemeMode.dark;
+      } else {
+        _themeMode = ThemeMode.light;
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return MaterialApp(
-      home: Scaffold(
-        appBar: AppBar(
-          leading: const IconButton(onPressed: doSomething, icon: Icon(Icons.menu)),
-          backgroundColor: Colors.blue,
-          title: const Text("Profile")
-        ),
-        body: Center(
-          child: Column(
-            children: [
-              const SizedBox(
-                height: 20.1,
-                //child: Text('Hello, Guys!'),
-              ),
-              ClipOval(
-                child: Image.asset(
-                  'assets/image/hit_chan.jpg',
-                  width: 200,
-                  height: 200,
-                  fit: BoxFit.cover,
-                ),
-              ),
-              const SizedBox(height: 20.0),
-              const Text(
-                'Hitler Chan',
-                style: TextStyle(
-                  fontSize: 30,
-                  fontWeight: FontWeight.bold,
-                  color: Color.fromARGB(255, 128, 2, 150),
-                ),
-              ),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 8,
-                ),
-                decoration: BoxDecoration(
-                  color: Colors.lightBlue,
-                  borderRadius: BorderRadius.circular(88.888),
-                ),
-                /*child: const Text(
-                  'My Profile',
-                  style: TextStyle(color: Colors.white),
-                ),*/
-                child: const Row(// will fill up entire screen
-                  mainAxisSize: MainAxisSize.min, //squishes everything down, doesn't extends.
-                  children: [
-                    Icon( Icons.school, size: 20, color: Colors.yellow),
-                    SizedBox(width: 6),
-                    Text("Student", style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.white),),
-                  ]
-                )
-              ),
-              const SizedBox(height: 40.0),
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20),
-                child: Row(
-                  children: [
-                    Block(
-                      "W Wordle",
-                      "assets/image/swas.png", 
-                      colour: Colors.red, 
-                      number: 19,
-                    ),
-                    Block(
-                      "some dummy text",
-                      "assets/image/hit_chan.jpg",
-                      colour: Colors.green,
-                    ),
-                    Block(
-                      "bla bla bla",
-                      "assets/image/hit_chan.jpg",
-                      colour: Colors.blue,
-                    ),
-                    Block(
-                      "bla bla bla",
-                      "assets/image/hit_chan.jpg",
-                      colour: Colors.purpleAccent,
-                    )
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
+      //Can change theme within here
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData.light(),
+      darkTheme: ThemeData.dark(),
+      themeMode: _themeMode,
+      home: HomePage(
+        isDarkMode: _themeMode == ThemeMode.dark,
+        onToggleTheme: _toggleTheme,
       ),
     );
   }
