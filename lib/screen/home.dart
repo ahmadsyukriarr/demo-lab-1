@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:demo_lab_1/block.dart';
+import 'package:demo_lab_1/components/block.dart';
+import 'package:demo_lab_1/components/mood_selector.dart';
 
 class HomePage extends StatelessWidget{
-  const HomePage({super.key, required this.isDarkMode, required this.onToggleTheme});
+  const HomePage({
+    super.key, 
+    required this.isDarkMode, 
+    required this.onToggleTheme
+    });
 
   final bool isDarkMode;
   final void Function() onToggleTheme;
@@ -15,7 +20,10 @@ class HomePage extends StatelessWidget{
   Widget build(BuildContext context){
     return Scaffold(
         appBar: AppBar(
-          leading:  IconButton(onPressed: doSomething, icon: const Icon(Icons.menu)),
+          leading:  IconButton(
+            onPressed: doSomething, 
+            icon: const Icon(Icons.menu),
+          ),
           backgroundColor: Colors.blue,
           title: const Text("Profile"),
           actions:[
@@ -71,9 +79,13 @@ class HomePage extends StatelessWidget{
                   ]
                 )
               ),
-              const SizedBox(height: 40.0),
+              
+              const SizedBox(height: 20.0),//sizedbox for mood selector
+              const MoodSelector(),
+
+              const SizedBox(height: 20.0),//sizedbox for blocks
               const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20),
+                padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Row(
                   children: [
                     Block(

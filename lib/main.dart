@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:demo_lab_1/block.dart';
+import 'package:demo_lab_1/components/block.dart';
 import 'package:demo_lab_1/screen/home.dart';
 
 void main() {
