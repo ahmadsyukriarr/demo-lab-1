@@ -6,11 +6,13 @@ class HomePage extends StatelessWidget{
   const HomePage({
     super.key, 
     required this.isDarkMode, 
-    required this.onToggleTheme
+    required this.onToggleTheme,
+    required this.someBar,
     });
 
   final bool isDarkMode;
   final void Function() onToggleTheme;
+  final Widget someBar;
 
   void doSomething() {
     print("Button pressed!");
@@ -37,18 +39,18 @@ class HomePage extends StatelessWidget{
           child: Column(
             children: [
               const SizedBox(
-                height: 20.1,
+                height: 15.0,
                 //child: Text('Hello, Guys!'),
               ),
               ClipOval(
                 child: Image.asset(
                   'assets/image/hit_chan.jpg',
-                  width: 200,
-                  height: 200,
+                  width: 100,
+                  height: 100,
                   fit: BoxFit.cover,
                 ),
               ),
-              const SizedBox(height: 20.0),
+              const SizedBox(height: 15.0),
               const Text(
                 'Hitler Chan',
                 style: TextStyle(
@@ -73,20 +75,23 @@ class HomePage extends StatelessWidget{
                 child: const Row(// will fill up entire screen
                   mainAxisSize: MainAxisSize.min, //squishes everything down, doesn't extends.
                   children: [
-                    Icon( Icons.school, size: 20, color: Colors.yellow),
+                    Icon( Icons.school, size: 15, color: Colors.yellow),
                     SizedBox(width: 6),
                     Text("Student", style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.white),),
                   ]
                 )
               ),
               
-              const SizedBox(height: 20.0),//sizedbox for mood selector
+              const SizedBox(height: 15.0),//sizedbox for mood selector
               const MoodSelector(),
 
-              const SizedBox(height: 20.0),//sizedbox for blocks
+              const SizedBox(height: 15.0),//sizedbox for blocks
               const Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Row(
+                padding: EdgeInsets.symmetric(horizontal: 20),
+                child: Wrap(
+                  alignment: WrapAlignment.center,
+                  spacing: 12,
+                  runSpacing: 12,
                   children: [
                     Block(
                       "W Wordle",
@@ -115,6 +120,7 @@ class HomePage extends StatelessWidget{
             ],
           ),
         ),
+        bottomNavigationBar: someBar,
       );
 
 }}

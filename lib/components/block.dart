@@ -16,10 +16,15 @@ class Block extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Container(
+      width: 100,
       padding: const EdgeInsets.all(16),
       //decoration: const BoxDecoration(color: Colors.yellow), //Hardcoded color. The colour parameter is received and stored, but never used.
-      decoration: BoxDecoration(color: colour),
+      decoration: BoxDecoration(
+        color: colour,
+        border: Border.all(color: theme.colorScheme.outlineVariant),
+        borderRadius: BorderRadius.circular(20),),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
